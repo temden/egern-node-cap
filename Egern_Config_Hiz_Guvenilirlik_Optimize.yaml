@@ -1,0 +1,1500 @@
+ipv6: false
+http_port: 7222
+socks_port: 7221
+allow_external_connections: false
+vif_only: false
+block_quic: true
+close_connections_on_policy_change: false
+hide_vpn_icon: false
+hijack_dns:
+- 9.9.9.9:53
+- 1.1.1.1:53
+- 1.0.0.1:53
+- 8.8.8.8:53
+- 8.8.4.4:53
+geoip_db_url: https://github.com/Moli-X/Tool/raw/refs/heads/X/GeoIP/Global_Country.mmdb
+asn_db_url: https://github.com/Moli-X/Tool/raw/refs/heads/X/GeoIP/GeoLite2-ASN.mmdb
+proxy_latency_test_url: http://connectivitycheck.gstatic.com/generate_204
+direct_latency_test_url: http://captive.apple.com
+compat_route: false
+include_all_networks: false
+include_apns: false
+include_cellular_services: false
+include_local_networks: false
+vif_excluded_routes:
+- 10.0.0.0/8
+- 127.0.0.0/8
+- 100.64.0.0/10
+- 169.254.0.0/16
+- 172.16.0.0/12
+- 192.168.0.0/16
+- 224.0.0.0/4
+- 240.0.0.0/4
+vif_hairpin_addresses:
+- 10.7.0.1
+dns:
+  bootstrap:
+  - 45.90.28.95
+  - 45.90.30.95
+  upstreams:
+    NextDns:
+    - https://dns.nextdns.io/32e797
+  forward:
+  - domain_wildcard:
+      match: '*'
+      value: NextDns
+      disabled: false
+bypass_tunnel_proxy:
+- localhost
+- '*.local'
+- captive.apple.com
+- '*.captive.apple.com'
+- time.apple.com
+- time-ios.apple.com
+- time.google.com
+- pool.ntp.org
+- connectivitycheck.gstatic.com
+real_ip_domains:
+- '*.gov.tr'
+policy_groups:
+- smart:
+    name: OpenRayVlessMix
+    policies: []
+    flatten: false
+    filter: (?i)(🇳🇱|Netherlands|Netherland|(?:^|[ _-])NL(?:[ _-]|$))
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/OpenRayVlessMix.txt
+    block_quic: true
+    hidden: false
+- smart:
+    name: OpenRayHysteria2
+    policies: []
+    flatten: false
+    filter: (?i)(🇳🇱|Netherlands|Netherland|(?:^|[ _-])NL(?:[ _-]|$))
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/OpenRayHysteria2.txt
+    block_quic: true
+    hidden: false
+- fallback:
+    name: IptvMixEurope
+    policies:
+    - OpenRayVlessMix
+    - OpenRayHysteria2
+    - AlmanyaForc3Run
+    - IngiltereUKUK
+    - IngiltereForc3RunFallBack
+    flatten: false
+    timeout: 5
+    block_quic: true
+    hidden: false
+    interval: 120
+- smart:
+    name: AlmanyaForc3Run
+    policies: []
+    flatten: false
+    filter: 🇩🇪
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/AlmanyaForc3Run.txt
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon/Germany.png
+    hidden: false
+- smart:
+    name: IngiltereUKUK
+    policies: []
+    flatten: false
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/IngiltereUKUK.txt
+    latency_test_url: http://connectivitycheck.gstatic.com/generate_204
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon/England.png
+    hidden: false
+- smart:
+    name: MixTwetter
+    policies: []
+    flatten: false
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/MixTwetter.yaml
+    hidden: false
+- smart:
+    name: IngiltereForc3RunFallBack
+    policies: []
+    flatten: false
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/IngiltereForc3RunFallBack.txt
+    latency_test_url: http://connectivitycheck.gstatic.com/generate_204
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon/England.png
+    hidden: false
+    filter: 🇬🇧
+- smart:
+    name: ProxycollectorR
+    policies: []
+    flatten: false
+    filter: 🇩🇪
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/ProxycollectorR.txt
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon/Loon-Dark-BB-03.png
+    hidden: false
+- smart:
+    name: OpenRayTurkiye
+    policies: []
+    flatten: false
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/OpenRayTurkiye.txt
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon/Turkey.png
+    hidden: false
+    filter: 🇹🇷
+- smart:
+    name: ClashYeni
+    policies: []
+    flatten: false
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/ClashYeni.yaml
+    hidden: false
+- select:
+    name: OpenRayUSA
+    policies: []
+    flatten: false
+    filter: 🇺🇸
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/OpenRayUSA.txt
+    block_quic: true
+    hidden: false
+- smart:
+    name: USAForc3Run
+    policies: []
+    flatten: false
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/USAForc3Run.txt
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Other-Icon/SSID-US.png
+    hidden: false
+    filter: 🇺🇸
+- smart:
+    name: FransaForc3Run
+    policies: []
+    flatten: false
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/FransaForc3Run.txt
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon/France.png
+    hidden: false
+    filter: 🇫🇷
+- smart:
+    name: isvecForc3Run
+    policies: []
+    flatten: false
+    urls:
+    - https://raw.githubusercontent.com/temden/egern-node-cap/main/generated/isvecForc3Run.txt
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/Flag-Icon/Sweden.png
+    hidden: false
+    filter: 🇸🇪
+- smart:
+    name: Local
+    policies:
+    - OpenRayVlessMix
+    flatten: false
+    latency_test_url: http://www.gstatic.com/generate_204
+    block_quic: true
+    icon: pencil.tip.crop.circle
+    hidden: false
+- fallback:
+    name: AI
+    policies:
+    - IptvMixEurope
+    flatten: false
+    latency_test_url: http://www.gstatic.com/generate_204
+    timeout: 5
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon/ChatGPT.png
+    hidden: false
+- smart:
+    name: GitHub
+    policies:
+    - OpenRayVlessMix
+    flatten: false
+    latency_test_url: http://www.gstatic.com/generate_204
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon/GitHub-02.png
+    hidden: false
+- smart:
+    name: Microsoft
+    policies:
+    - OpenRayVlessMix
+    flatten: false
+    latency_test_url: http://www.gstatic.com/generate_204
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon/Microsoft.png
+    hidden: false
+- smart:
+    name: Spark
+    policies:
+    - OpenRayVlessMix
+    flatten: false
+    latency_test_url: http://www.gstatic.com/generate_204
+    block_quic: true
+    icon: https://raw.githubusercontent.com/sooyaaabo/Loon/main/Icon/App-Icon/SparkMail-02.png
+    hidden: false
+rules:
+- domain:
+    match: api.mixpanel.com
+    policy: DIRECT
+- domain_suffix:
+    match: livejoin.awslink.xyz
+    policy: IngiltereUKUK
+    disabled: false
+- domain:
+    name: OpenDns
+    match: resolver1.opendns.com
+    policy: REJECT
+    disabled: false
+- dest_port:
+    match: '53'
+    policy: OpenRayVlessMix
+    disabled: false
+- rule_set:
+    name: AppleList
+    match: https://cdn.jsdelivr.net/gh/Repcz/Tool@X/QuantumultX/Rules/AppleServers.list
+    policy: DIRECT
+    disabled: false
+- ip_cidr:
+    name: Apn
+    match: 17.0.0.0/8
+    policy: DIRECT
+    no_resolve: true
+    disabled: false
+- rule_set:
+    name: APNLİST
+    match: https://cdn.jsdelivr.net/gh/Repcz/Tool@X/QuantumultX/Rules/APNs.list
+    policy: DIRECT
+    disabled: false
+- protocol:
+    match: stun
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: brunhild.challenges.cloudflare.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: koreanshop.com.tr
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: service.globaldelight.api.radioline.fr
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: api.ipify.org
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: spotify.com
+    policy: DIRECT
+- domain_suffix:
+    match: iptvgen.pages.dev
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: graph.facebook.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: web.facebook.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: fhlsport954.cdq805neth.xyz
+    policy: DIRECT
+    disabled: false
+- rule_set:
+    name: PopUp
+    match: https://cdn.jsdelivr.net/gh/hagezi/dns-blocklists@latest/wildcard/popupads-onlydomains.txt
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: dq.pressreader.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: pub-stats.com
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: shazam
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: www.swarovski.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: ad.doubleclick.net
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: fast.crossforward.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: googleads.g.doubleclick.net
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: googleads4.g.doubleclick.net
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: rr4---sn-u15hn5-50.googlevideo.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: api.mixpanel.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: user-content.superwalleditor.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: branch.io
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: ricfitapi.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: superwall.me
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: geo-api.superwall.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: orangefootballnetwork.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: code.jquery.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: iads.unity3d.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: pubads.g.doubleclick.net
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: ads.vungle.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: adjust.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: googleadservices.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: affiliate.publitas.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: dpm.demdex.net
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: view.publitas.com
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: metro
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: amazon-adsystem.com
+    policy: REJECT
+    disabled: false
+- domain_suffix:
+    match: metro-tr.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: dkluge.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: bitmovin.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: ceccd365fff47ef4b8016c9c274a5902896beafe.cws.conviva.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: dc.services.visualstudio.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: qcloud.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: umeng.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: umengcloud.com
+    policy: DIRECT
+    disabled: false
+- rule_set:
+    name: LANLİST
+    match: https://cdn.jsdelivr.net/gh/Repcz/Tool@X/QuantumultX/Rules/Lan.list
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: shakebugs.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: zqcf818.com
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: cfd
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: eporner.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: aznude.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: pornhub.com
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    name: Bielma
+    match: bielma.net
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: onrender.com
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: kozmolite
+    policy: DIRECT
+    disabled: false
+- domain:
+    name: ıptvgen
+    match: iptvgen
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_keyword:
+    match: tiroalpalooff
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: microwear
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: rossmann
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: dlhd
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: tahtakaleyedekparca
+    policy: DIRECT
+    disabled: false
+- domain_suffix:
+    match: gso.kommo.com
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: bielma
+    policy: DIRECT
+- domain:
+    match: api.mykroko.com
+    policy: DIRECT
+    disabled: false
+- domain:
+    match: o4510642166562817.ingest.de.sentry.io
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: posthog
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: zg6868
+    policy: DIRECT
+    disabled: false
+- rule_set:
+    name: OpenAl
+    match: https://github.com/Centralmatrix3/Matrix-io/raw/refs/heads/master/Ruleset/Egern/OpenAI.yaml
+    policy: DIRECT
+    update_interval: 42400
+    disabled: false
+- rule_set:
+    name: AiYapayZeka
+    match: https://cdn.jsdelivr.net/gh/Moli-X/Tool@X/Egern/Rules/AI.yaml
+    policy: DIRECT
+    update_interval: 42400
+    disabled: false
+- domain_keyword:
+    match: conviva
+    policy: DIRECT
+- domain_keyword:
+    match: buffup
+    policy: DIRECT
+- domain_keyword:
+    name: ziggo
+    match: ziggosporttotaal
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_keyword:
+    match: baidu
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: eba
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    name: Outlook
+    match: Outlook
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: fmhy
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_keyword:
+    match: cnlogs
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: adj
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    name: wloc
+    match: wloc
+    policy: DIRECT
+    disabled: false
+- ip_cidr:
+    name: StigDebug
+    match: 10.7.0.0/24
+    policy: DIRECT
+    no_resolve: false
+    disabled: false
+- domain_keyword:
+    name: Bbc
+    match: bbc
+    policy: IngiltereUKUK
+    disabled: false
+- domain_suffix:
+    match: klraw.pages.dev
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: literotica
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_suffix:
+    match: favoritv85.shop
+    policy: IptvMixEurope
+    disabled: false
+- domain_keyword:
+    name: DuoReaderr
+    match: duoreader
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: jokerapp24
+    policy: DIRECT
+    disabled: false
+- domain:
+    match: claude.ai
+    policy: DIRECT
+- domain_suffix:
+    match: api.zarz.moe
+    policy: DIRECT
+- domain_keyword:
+    match: l1iptv.xyz
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: defanstv
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: cemse.pw
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: parispars.xyz
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: 30212-3.solanaflix.com
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: mios.pepbox.xyz
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: maxgoldx.xyz
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: ptt
+    policy: DIRECT
+- domain_keyword:
+    match: madplay
+    policy: DIRECT
+- domain:
+    match: onlyfans.buzz
+    policy: IngiltereUKUK
+- domain:
+    match: iota.cloudf-nexon.xyz
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: lucktracysoft
+    policy: DIRECT
+- domain:
+    match: service.hugelettuce.com
+    policy: DIRECT
+- domain_keyword:
+    match: guangzhuiyuan
+    policy: DIRECT
+- domain_keyword:
+    match: toblog
+    policy: DIRECT
+- domain_keyword:
+    match: pikpak
+    policy: DIRECT
+- domain:
+    match: via.placeholder.com
+    policy: DIRECT
+- domain_keyword:
+    match: vidmody
+    policy: DIRECT
+- domain_keyword:
+    match: mrktmtrcs
+    policy: DIRECT
+- domain_keyword:
+    match: crwdcntrl
+    policy: DIRECT
+- domain_keyword:
+    match: onaudience
+    policy: DIRECT
+- domain_keyword:
+    match: histats
+    policy: DIRECT
+- domain_keyword:
+    match: amazon
+    policy: DIRECT
+- domain_keyword:
+    match: vsembed
+    policy: DIRECT
+- domain_keyword:
+    match: livego.club
+    policy: IngiltereUKUK
+- domain:
+    match: counter.yadro.ru
+    policy: DIRECT
+- domain:
+    match: rtvt-gates.ilivedata.com
+    policy: DIRECT
+- domain:
+    match: yumao.puata.info
+    policy: DIRECT
+- domain_keyword:
+    name: SpeedTest
+    match: speedtest
+    policy: OpenRayVlessMix
+    disabled: false
+- domain_keyword:
+    match: anthropic
+    policy: DIRECT
+- domain_keyword:
+    match: vidmoly
+    policy: DIRECT
+- domain_keyword:
+    match: molystream
+    policy: DIRECT
+- domain_keyword:
+    match: ffmpeg
+    policy: DIRECT
+- domain_keyword:
+    match: alienstreams.fi
+    policy: IptvMixEurope
+    disabled: false
+- domain:
+    match: scripting.fun
+    policy: DIRECT
+- domain_keyword:
+    match: routinehub
+    policy: DIRECT
+- domain_keyword:
+    match: aihubtranslator
+    policy: DIRECT
+- domain:
+    match: 1.starbb.sbs
+    policy: DIRECT
+- domain:
+    match: www.ozkansoft.com
+    policy: DIRECT
+- domain:
+    match: www.biblescroll.us
+    policy: DIRECT
+- domain:
+    match: plus.weatherxanalytics.com
+    policy: DIRECT
+- domain:
+    match: rekord.dramalive.co
+    policy: DIRECT
+- domain:
+    match: pm.idraw8.com
+    policy: DIRECT
+- domain:
+    match: edge-039.usuyk1.icloud-content.com
+    policy: DIRECT
+- domain:
+    match: votrack.dramalive.co
+    policy: DIRECT
+- domain_keyword:
+    match: digiturk
+    policy: DIRECT
+- domain_keyword:
+    name: pluto
+    match: pluto
+    policy: OpenRayUSA
+    disabled: false
+- domain:
+    match: vavoo.to
+    policy: IngiltereForc3RunFallBack
+- domain:
+    match: api-mobile.soundcloud.com
+    policy: DIRECT
+- domain_keyword:
+    match: ssports
+    policy: DIRECT
+- domain_suffix:
+    match: aurora.iosxiao.com
+    policy: DIRECT
+- domain_keyword:
+    match: icanhazip
+    policy: DIRECT
+- domain_suffix:
+    match: medium.com
+    policy: DIRECT
+- domain:
+    match: sport-api.offsidescores.com
+    policy: DIRECT
+- domain:
+    match: splayer-747601f.asia-southeast1.firebasedatabase.app
+    policy: DIRECT
+- domain:
+    match: api.snipd.com
+    policy: DIRECT
+- domain:
+    match: 0.datadog.pool.ntp.org
+    policy: DIRECT
+- domain:
+    match: browser-intake-datadoghq.eu
+    policy: DIRECT
+- domain:
+    match: ty.gl
+    policy: DIRECT
+- domain:
+    match: api.ipify.org
+    policy: DIRECT
+- domain:
+    match: titan007.com
+    policy: DIRECT
+- domain:
+    match: 9d015f28af.us.verifysession.uxcam.com
+    policy: DIRECT
+- domain:
+    match: ark.cn-beijing.volces.com
+    policy: DIRECT
+- domain_suffix:
+    match: my.rtmark.net
+    policy: DIRECT
+- domain_suffix:
+    match: fnjplay.xyz
+    policy: DIRECT
+- domain_suffix:
+    match: manga-translate-816aa-default-rtdb.firebaseio.com
+    policy: DIRECT
+- domain_suffix:
+    match: shegu.net
+    policy: DIRECT
+- domain_suffix:
+    match: live-football-nayan-ios-default-rtdb.firebaseio.com
+    policy: DIRECT
+- domain_suffix:
+    match: sportstat24.com
+    policy: DIRECT
+- domain_keyword:
+    match: inoreader
+    policy: DIRECT
+- domain:
+    match: gofans.cn
+    policy: DIRECT
+- domain_suffix:
+    match: edgecast.com
+    policy: DIRECT
+- domain_suffix:
+    match: twitch.tv
+    policy: DIRECT
+- domain_suffix:
+    match: sahibinden.com
+    policy: DIRECT
+- domain_keyword:
+    match: battle
+    policy: DIRECT
+- domain_keyword:
+    match: riot
+    policy: DIRECT
+- domain:
+    match: api.caiyunapp.com
+    policy: DIRECT
+- domain:
+    match: rt.applovin.com
+    policy: DIRECT
+- domain:
+    match: mobileapi.365scores.com
+    policy: DIRECT
+- domain_keyword:
+    match: ggpht
+    policy: DIRECT
+- domain:
+    match: yyapp-mlog.bigda.com
+    policy: DIRECT
+- domain_keyword:
+    match: watsons
+    policy: DIRECT
+- domain:
+    match: appadvice.com
+    policy: DIRECT
+- domain:
+    match: xxxtik.com
+    policy: DIRECT
+- domain:
+    match: qlnxcs6.xt12319.com
+    policy: DIRECT
+- domain:
+    match: buffup-web-sdk.core.buffup.net
+    policy: DIRECT
+- domain:
+    match: d3tw7elnk2m6f4.cloudfront.net
+    policy: DIRECT
+- domain:
+    match: asdasd.nl
+    policy: DIRECT
+- domain:
+    match: zhihu.com
+    policy: DIRECT
+- domain:
+    match: vk.com
+    policy: DIRECT
+- domain_keyword:
+    match: gdpr
+    policy: DIRECT
+- domain_keyword:
+    match: prx
+    policy: DIRECT
+- domain:
+    match: your-speech-to-text-server.example.com
+    policy: DIRECT
+- domain:
+    match: yandex
+    policy: DIRECT
+- domain_keyword:
+    match: dbx
+    policy: DIRECT
+- domain_keyword:
+    match: jwplayer
+    policy: DIRECT
+- domain:
+    match: prd.jwpltx.com
+    policy: DIRECT
+- domain:
+    match: speech.ths8.com
+    policy: DIRECT
+- domain_keyword:
+    match: akakce
+    policy: DIRECT
+- domain:
+    match: www.mhrs.gov.tr
+    policy: DIRECT
+- domain_keyword:
+    match: gov
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    match: mhrs
+    policy: DIRECT
+- domain:
+    match: mediaonsport.de
+    policy: DIRECT
+- domain_keyword:
+    match: armut
+    policy: DIRECT
+- domain:
+    match: lite.redgifs.com
+    policy: DIRECT
+- domain:
+    match: nsfwswipe.com
+    policy: DIRECT
+- domain:
+    match: www.iptunnels.com
+    policy: DIRECT
+- domain:
+    match: www.tranimeizle.io
+    policy: DIRECT
+- domain_keyword:
+    match: ttnet
+    policy: DIRECT
+- domain_keyword:
+    match: dizipal
+    policy: AlmanyaForc3Run
+- domain:
+    match: socksman.com.tr
+    policy: DIRECT
+- domain:
+    match: o33249.ingest.us.sentry.io
+    policy: DIRECT
+- domain:
+    match: ios.chat.openai.com
+    policy: DIRECT
+- domain_keyword:
+    match: openai
+    policy: DIRECT
+- domain_keyword:
+    match: chatgpt
+    policy: DIRECT
+- domain_keyword:
+    match: edu
+    policy: DIRECT
+- domain:
+    match: boxjs.com
+    policy: DIRECT
+- domain_keyword:
+    match: pw
+    policy: DIRECT
+- domain_keyword:
+    match: monkeysteam
+    policy: DIRECT
+- domain_keyword:
+    match: opusiptv
+    policy: DIRECT
+- domain_keyword:
+    match: linga
+    policy: DIRECT
+- domain_keyword:
+    match: shopify
+    policy: DIRECT
+- domain_keyword:
+    match: laterless
+    policy: DIRECT
+- domain_keyword:
+    match: letsrecast
+    policy: DIRECT
+- domain_keyword:
+    match: qq
+    policy: DIRECT
+- domain_keyword:
+    match: xiaohongshu
+    policy: DIRECT
+- domain_keyword:
+    match: weibo
+    policy: DIRECT
+- domain_keyword:
+    match: armanet
+    policy: DIRECT
+- domain_keyword:
+    match: paychute
+    policy: DIRECT
+- domain_keyword:
+    match: bitchute
+    policy: DIRECT
+- domain_keyword:
+    match: reqres
+    policy: DIRECT
+- domain_keyword:
+    match: 1flow
+    policy: DIRECT
+- domain_keyword:
+    match: typicode
+    policy: DIRECT
+- domain_keyword:
+    match: one
+    policy: DIRECT
+- domain_keyword:
+    match: chatpub
+    policy: DIRECT
+- domain_keyword:
+    match: mirai
+    policy: DIRECT
+- domain_keyword:
+    match: sonix
+    policy: DIRECT
+- domain_keyword:
+    match: bitaksi
+    policy: DIRECT
+- domain_keyword:
+    match: reddit
+    policy: DIRECT
+- domain_keyword:
+    match: perplexity
+    policy: DIRECT
+- domain_keyword:
+    match: webinstats
+    policy: DIRECT
+- domain_keyword:
+    match: turk.net
+    policy: DIRECT
+- domain_keyword:
+    match: fenbi
+    policy: DIRECT
+- domain_keyword:
+    match: aldemesans
+    policy: DIRECT
+- domain_keyword:
+    match: koctas
+    policy: DIRECT
+- domain_keyword:
+    match: ubuy
+    policy: DIRECT
+- domain_keyword:
+    match: ziraatbank
+    policy: DIRECT
+- domain_keyword:
+    match: launchdarkly
+    policy: DIRECT
+- domain:
+    match: intervip.youdao.com
+    policy: DIRECT
+- domain:
+    match: zihxhtnkqzz.com
+    policy: DIRECT
+- domain_keyword:
+    match: lefttoplay
+    policy: DIRECT
+- domain_keyword:
+    match: abc.net.au
+    policy: DIRECT
+- domain:
+    match: www.gulcicek.com
+    policy: DIRECT
+- domain_keyword:
+    match: disney
+    policy: DIRECT
+- domain_keyword:
+    match: aimirror
+    policy: DIRECT
+- domain_keyword:
+    match: mypikpak
+    policy: DIRECT
+- domain_keyword:
+    match: selpakimya
+    policy: DIRECT
+- domain_keyword:
+    match: dailymotion
+    policy: DIRECT
+- domain_keyword:
+    match: dr.dk
+    policy: DIRECT
+- domain_keyword:
+    match: tampermonkey
+    policy: DIRECT
+- domain_keyword:
+    match: mgtv
+    policy: DIRECT
+- domain_keyword:
+    match: youku
+    policy: DIRECT
+- domain_keyword:
+    match: hianimez
+    policy: DIRECT
+- domain_keyword:
+    match: aliapp
+    policy: DIRECT
+- domain_keyword:
+    match: scribd
+    policy: DIRECT
+- domain_keyword:
+    match: soulapp
+    policy: DIRECT
+- domain_keyword:
+    match: nrk
+    policy: DIRECT
+- domain:
+    match: anonfiles.com
+    policy: DIRECT
+- domain_keyword:
+    match: clime
+    policy: DIRECT
+- domain:
+    match: api.weatherlive.info
+    policy: DIRECT
+- domain:
+    match: www.pityana.com.tr
+    policy: DIRECT
+- domain:
+    match: aflaxtv.xyz
+    policy: DIRECT
+- domain:
+    match: app.smartmailcloud.com
+    policy: DIRECT
+- domain_keyword:
+    match: useinsider
+    policy: DIRECT
+- domain_keyword:
+    match: hepsiburada
+    policy: DIRECT
+- domain_keyword:
+    match: nymf
+    policy: DIRECT
+- domain:
+    match: iosxiao
+    policy: DIRECT
+- domain_keyword:
+    match: epixcinemas
+    policy: DIRECT
+- domain:
+    match: nicaiimg.nxybu.cn
+    policy: DIRECT
+- domain_keyword:
+    match: indazn
+    policy: DIRECT
+- domain_keyword:
+    match: dt
+    policy: DIRECT
+- domain_keyword:
+    match: bein
+    policy: DIRECT
+- domain_keyword:
+    match: openchatgpt
+    policy: DIRECT
+- domain:
+    match: api.data.meitu.com
+    policy: DIRECT
+- domain_keyword:
+    match: yunmiaomiao
+    policy: DIRECT
+- domain_keyword:
+    match: shopier
+    policy: DIRECT
+- domain_keyword:
+    match: xnxx
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: zdf
+    policy: AlmanyaForc3Run
+- domain_keyword:
+    match: storytel
+    policy: DIRECT
+- domain:
+    match: p8zh.adj.st
+    policy: DIRECT
+- domain_keyword:
+    match: celebjihad
+    policy: DIRECT
+- domain_keyword:
+    match: mrskin
+    policy: DIRECT
+- domain_keyword:
+    match: livescore
+    policy: REJECT
+- domain_keyword:
+    match: mediamarkt
+    policy: DIRECT
+- domain_keyword:
+    match: belbim
+    policy: DIRECT
+- domain:
+    match: voltrancommon.hepsiburada.com
+    policy: DIRECT
+- domain_keyword:
+    match: e-devlet
+    policy: DIRECT
+- domain_keyword:
+    match: trendyol
+    policy: DIRECT
+- domain:
+    match: g.quinengine.com
+    policy: DIRECT
+- domain_keyword:
+    match: whatsapp
+    policy: DIRECT
+- domain_keyword:
+    match: garanti
+    policy: DIRECT
+- domain_keyword:
+    match: grok
+    policy: DIRECT
+- domain:
+    match: mobile-api.reteno.com
+    policy: DIRECT
+- domain_keyword:
+    match: zqcf
+    policy: DIRECT
+- domain_keyword:
+    match: yazanplayer
+    policy: DIRECT
+- domain:
+    match: mobile-data.onetrust.io
+    policy: DIRECT
+- domain_keyword:
+    match: mackolik
+    policy: DIRECT
+- domain_keyword:
+    match: kahin
+    policy: DIRECT
+- domain_keyword:
+    match: immersivetranslate
+    policy: DIRECT
+- domain_keyword:
+    match: dby
+    policy: DIRECT
+- domain_keyword:
+    match: dizibox
+    policy: DIRECT
+- domain_suffix:
+    match: epixcinemas
+    policy: DIRECT
+- domain_keyword:
+    match: viki
+    policy: DIRECT
+- rule_set:
+    match: https://github.com/blackmatrix7/ios_rule_script/raw/refs/heads/master/rule/Loon/TIDAL/TIDAL.list
+    policy: ProxycollectorR
+    disabled: false
+- domain_keyword:
+    match: greasyfork
+    policy: DIRECT
+    disabled: false
+- domain_keyword:
+    name: Facebook
+    match: facebook
+    policy: OpenRayVlessMix
+    disabled: false
+- default:
+    name: Final
+    policy: OpenRayVlessMix
+scriptings:
+- http_response:
+    name: Twinmind
+    match: https://api.twinmind.com/api/subscription/
+    script_url: Twinmind.js
+    body_required: true
+    binary_body: false
+- http_response:
+    name: ReadlyPremium
+    match: ^https:\/\/.*readly.*\/.*
+    script_url: Readlypremium.js
+    body_required: true
+    binary_body: false
+mitm:
+  ca_p12: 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
+  ca_passphrase: egern
+  hostnames:
+    includes:
+    - 185.244.37.56
+    - '*.ohasrv.*'
+    - '*.ohacdn.*'
+    - '*.ohastream.*'
+    - oha.to
+    - '*.oha.to'
+    - spclient.wg.spotify.com
+    - '*-spclient.spotify.com'
+    - ad.doubleclick.net
+    - thedaddy.li
+    - api.rc-backup.com
+    - '*.readly.com'
+    - '*.revenuecat.com'
+    - '*.snappier-iptv.com'
+    - plumo-test.shengmaapp.com
+    - api.twinmind.com
+    - v2.appraven.net
+    - api.tidal.com
+    - carrotweather.herokuapp.com
+    - '*.pdfexpert.com'
+    - cubox.*
+    - api.thirdear.live
+    - coachifoot.async.tech
+    - api.easy2coach.net
+    - api.uscreen.io
+    - sls.magzter.com
+    - '*.magzter.com'
+    - www.united-kiosk.de
+    - ingress.pressreader.com
+    - svc.pressreader.com
+    - platform-ikiosk.s4p-iapps.com
+    - api.readly.com
+    - rtvt-cn-app.ilivedata.com
+    - api.globasport.com
+    - apollo.sportsy.com
+    - mrqlmmoquydygxwazzdx.supabase.co
+    - buy.itunes.apple.com
+    - api.technefutbol.com
+    - api-mobile.soundcloud.com
+    - api.luyingou.com
+    - api.revenuecat.com
+    - k.octopaul.com
+    - savycrafter.com
+    - api-ext.felo.ai
+    - youxifanyizhushou.com
+    - api.itranscreen.com
+    - httpagent.viitor.info
+    - clerk.shortcutstudio.app
+    - errnewlog.umeng.com
+    - netflix.com
+    - wttr.in
+    - buzpro.com
+    - api.ipify.org
+    - manga-translate-816aa-default-rtdb.firebaseio.com
+    - '*.spotify.com'
+    - intervip.youdao.com
+    - '*.tiktok.com'
+    - tiktok.com
+    - sportcdns.live
+    - api-mob-prod.sportstat24.com
+    - api.epixcinemas.com
+http_captures:
+  includes:
+  - api.revenuecat.com
+  - api.twinmind.com
+modules:
+- name: PremiumBOBO
+  url: https://github.com/BOBOLAOSHIV587/Rules/raw/refs/heads/main/Surge/Premium/Premium.sgmodule
+  enabled: true
+- name: FMZ200Crack
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/fmz200/wool_scripts@main/QuantumultX/rewrite/rewrite.snippet/_end_/rewrite.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: DuslSubsEvrensel
+  url: https://github.com/DualSubs/Universal/releases/latest/download/DualSubs.Universal.yaml
+  enabled: true
+- name: OhaToViip
+  url: ohatoVip
+  enabled: true
+- name: YouTTube
+  url: https://github.com/fmz200/wool_scripts/raw/main/Loon/plugin/split/partY/YouTube.lpx
+  enabled: true
+- name: YoutubeDualSubs
+  url: https://github.com/DualSubs/YouTube/releases/latest/download/DualSubs.YouTube.yaml
+  enabled: true
+- name: SpotifyVip
+  url: https://raw.githubusercontent.com/fmz200/wool_scripts/main/Surge/module/split/partS/Spotify.sgmodule
+  enabled: true
+- name: xxx
+  url: http://script.hub/file/_start_/https://raw.githubusercontent.com/Yu9191/Rewrite/refs/heads/main/haijiao.js/_end_/haijiao.sgmodule?type=qx-rewrite&target=surge-module&del=true&jqEnabled=true
+  enabled: true
+- name: RNIKVIP
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Mikephie/Script@main/qx/mcollectionsmix.conf/_end_/mcollectionsmix.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: RNIXMIX3
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Rnik666/YJTJS@main/ZMFY.js/_end_/ZMFY.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: Sub-Store Plugin
+  url: https://cdn.jsdelivr.net/gh/sub-store-org/Sub-Store@master/config/Loon.plugin
+  compat_arguments:
+    PROXY: OpenRayVlessMix
+  enabled: true
+- name: Script-Hub
+  url: https://github.com/Script-Hub-Org/Script-Hub/raw/refs/heads/main/modules/script-hub.beta.surge.sgmodule
+  compat_arguments:
+    PROXY: OpenRayVlessMix
+    启用插件随机图标: 启用
+    替换原始插件图标: 启用
+    插件随机图标合集: Tom-Jerry(100P)
+    ScriptHub通知: 开启通知
+  enabled: true
+- name: AppRavenVip
+  url: https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/AppRaven.stoverride
+  enabled: true
+- name: PornTubeVip
+  url: https://raw.githubusercontent.com/your98k/Rule-Hub/main/Stash/Porntube.stoverride
+  enabled: true
+- name: INSAVVideo
+  url: https://cdn.jsdelivr.net/gh/Yu9191/Rewrite@main/insav.tv.lpx
+  enabled: true
+- name: ReminiLifeTime
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/czy13724/Quantumult-X@main/scripts/ReminiLifetime.js/_end_/ReminiLifetime.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: Lectmate
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Yu9191/Rewrite@main/LectMate.js/_end_/LectMate.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: ACGPlayer
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Yu9191/Rewrite@main/AGC.js/_end_/AGC.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: FeloSubs
+  url: https://cdn.jsdelivr.net/gh/Mikephie/Script@main/loon/felo.plugin
+  enabled: true
+- name: YY
+  url: https://kelee.one/Tool/Loon/Lpx/YY_Voice_remove_ads.lpx
+  enabled: true
+- name: FileBall
+  url: https://kelee.one/Tool/Loon/Lpx/Fileball_mount.lpx
+  enabled: true
+- name: Reel-Short
+  url: https://kelee.one/Tool/Loon/Lpx/ReelShort_remove_ads.lpx
+  enabled: true
+- name: Reddit
+  url: https://kelee.one/Tool/Loon/Lpx/Reddit_remove_ads.lpx
+  enabled: true
+- name: Web+18
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/chmg2025/script@main/xjsp.js/_end_/xjsp.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: EverPlayVip
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Mikephie/Script@main/qx/everplay.js/_end_/everplay.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: MirrorAiVip
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Mikephie/Script@main/qx/aimirror.js/_end_/aimirror.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: MiraaVip
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Mikephie/Script@main/qx/miraa.js/_end_/miraa.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: Itranscreen
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Mikephie/Script@main/qx/itranscreen.js/_end_/itranscreen.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: HeaderRene
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/Mikephie/Script@main/qx/revenueheader.js/_end_/revenueheader.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: Qubuz
+  url: https://cdn.jsdelivr.net/gh/BOBOLAOSHIV587/Rules@main/JS/Qobuz/Qobuz.plugin
+  enabled: true
+- name: Tidal-1.2
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/BOBOLAOSHIV587/Rules@main/JS/TIDAL/JS/TIDAL1.2.js/_end_/TIDAL1.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: WebpageSex
+  url: http://script.hub/file/_start_/https://cdn.jsdelivr.net/gh/chmg2025/script@main/mr.js/_end_/mr.plugin?type=qx-rewrite&target=loon-plugin&del=true&jqEnabled=true
+  enabled: true
+- name: Vidsheep
+  url: https://cdn.jsdelivr.net/gh/SheepFJ/VidSheep@main/VidSheep/main/main_loon.js
+  enabled: true
+- name: NetflixDualsubs
+  url: https://github.com/DualSubs/Netflix/releases/latest/download/DualSubs.Netflix.plugin
+  enabled: true
+- name: Node-Dedection
+  url: https://cdn.jsdelivr.net/gh/Moli-X/Tool@X/Loon/Plugin/Kelee/Node_detection_tool.plugin
+  enabled: true
+- name: AppRaven
+  url: https://cdn.jsdelivr.net/gh/Yu9191/Rewrite@main/AppraveTask.lpx
+  enabled: true
+default_subscription_group: OpenRayVlessMix

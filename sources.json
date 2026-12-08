@@ -1,0 +1,70 @@
+{
+  "limit_per_policy": 60,
+  "policies": [
+    {
+      "name": "OpenRayVlessMix",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/kind/vless.txt",
+      "filter": "(?i)(🇳🇱|Netherlands|Netherland|(?:^|[ _-])NL(?:[ _-]|$))"
+    },
+    {
+      "name": "OpenRayHysteria2",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/kind/hysteria2.txt",
+      "filter": "(?i)(🇳🇱|Netherlands|Netherland|(?:^|[ _-])NL(?:[ _-]|$))"
+    },
+    {
+      "name": "AlmanyaForc3Run",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/kind/vless.txt",
+      "filter": "🇩🇪"
+    },
+    {
+      "name": "IngiltereUKUK",
+      "url": "https://cdn.jsdelivr.net/gh/sakha1370/OpenRay@e535c9b61368c0a2bb662a57ac63c880069cbed9/output/country/GB.txt",
+      "filter": null
+    },
+    {
+      "name": "MixTwetter",
+      "url": "https://xinshoucun.net/sub/clash-20260909.yaml",
+      "filter": null
+    },
+    {
+      "name": "IngiltereForc3RunFallBack",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/kind/vless.txt",
+      "filter": "🇬🇧"
+    },
+    {
+      "name": "ProxycollectorR",
+      "url": "https://cdn.jsdelivr.net/gh/Mahdi0024/ProxyCollector@master/sub/proxies.txt",
+      "filter": "🇩🇪"
+    },
+    {
+      "name": "OpenRayTurkiye",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/kind/vless.txt",
+      "filter": "🇹🇷"
+    },
+    {
+      "name": "ClashYeni",
+      "url": "https://tian.zmxoo.xyz/subapi",
+      "filter": null
+    },
+    {
+      "name": "OpenRayUSA",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/country/US.txt",
+      "filter": "🇺🇸"
+    },
+    {
+      "name": "USAForc3Run",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/kind/vless.txt",
+      "filter": "🇺🇸"
+    },
+    {
+      "name": "FransaForc3Run",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/kind/vless.txt",
+      "filter": "🇫🇷"
+    },
+    {
+      "name": "isvecForc3Run",
+      "url": "https://github.com/sakha1370/OpenRay/raw/refs/heads/main/output/kind/vless.txt",
+      "filter": "🇸🇪"
+    }
+  ]
+}
